@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XENO - Mekdep Arenasy</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 15px;
+        }
+        .xeno-box {
+            max-width: 600px;
+            margin: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .sub-title {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: white;
+            box-sizing: border-box;
+        }
+        .xeno-btn {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .xeno-btn:active { background: #0369a1; }
+        .hidden { display: none; }
+        
+        /* Hormat Haty Tasarımı */
+        #cert-area {
+            background: #fff;
+            color: #000;
+            padding: 30px;
+            border: 10px double #b45309;
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+            font-family: 'Times New Roman', serif;
+        }
+        .cert-title { font-size: 28px; font-weight: bold; color: #b45309; }
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 24px;
+            color: rgba(220, 38, 38, 0.25);
+            font-weight: bold;
+            width: 80%;
+            pointer-events: none;
+        }
+        .admin-badge {
+            background: #ef4444;
+            padding: 5px;
+            font-size: 11px;
+            border-radius: 4px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="xeno-box" id="main-hub">
+    <div class="admin-badge" onclick="openAdmin()">XENO ADMIN</div>
+    <h1>MEKDEP ARENASY</h1>
+    <div class="sub-title">Bilým bäsleşigi we Hormat Haty ulgamy</div>
+
+    <!-- 1. ETAP: MAGLUMAT GIRIZMEK -->
+    <div id="step-1">
+        <label>Oguwçynyň Ady we Familiýasy:</label>
+        <input type="text" id="studentName" placeholder="Mesem: Ahmet wezipow">
+
+        <label>Synpyňyz:</label>
+        <select id="studentClass">
+            <option value="9-njy synp">9-njy synp</option>
+            <option value="10-unjy synp">10-unjy synp</option>
+            <option value="11-nji synp">11-nji synp</option>
+        </select>
+
+        <label>Bäsleşik Dersi:</label>
+        <select id="lessonSelect">
+            <option value="Matematika">Matematika</option>
+            <option value="Taryh">Taryh</option>
+            <option value="Türkmen Dili">Türkmen Dili</option>
+        </select>
+
+        <label>Dersi berýän mugallymyň ady:</label>
+        <input type="text" id="teacherName" placeholder="Mugallymyň adyny ýazyň">
+
+        <button class="xeno-btn" onclick="startQuiz()">SÖREŞMÄGE BAŞLA</button>
+    </div>
+
+    <!-- BURADA SORULAR VE SERTİFİKAT GELCEK (2. VE 3. HÜCREDE EKLEYECEĞİZ) -->
+    <div id="quiz-area" class="hidden"></div>
+    <div id="result-area" class="hidden"></div>
+</div>
+
+<script>
+    // Admin Paneli Şifresi Giriş Fonksiyonu
+    function openAdmin() {
+        var pas = prompt("XENO Admin Şifrini giris ID:");
+        if(pas === "xeno2026") {
+            alert("Hoş geldiň Markanyň Eýesi! Ähli zat mugt we doly ygtyýar sizing elňizde.");
+            // Admin paneli açılma kodları buraya bağlanacak
+        } else {
+            alert("Ýalňyş şifr!");
+        }
+    }
+    
+    function startQuiz() {
+        var name = document.getElementById("studentName").value;
+        var teacher = document.getElementById("teacherName").value;
+        if(!name || !teacher) { alert("Soraşmak üçin ähli ýerleri dolduryň!"); return; }
+        
+        // Soru alanına geçiş tetiklenecek
+        alert("Bäsleşik başlaýar! Şertnamany kabul edeniňiz üçin sag boluň.");
+    }
+</script>
+
+</body>
+</html>
